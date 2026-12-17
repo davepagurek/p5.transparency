@@ -1,4 +1,7 @@
 export default function transparency(p5, fn = p5.prototype) {
+  // Already registered (e.g. bundled into another addon, or loaded twice)
+  if (fn.drawTransparent) return
+
   class TransparencyManager {
     constructor(renderer) {
       this.queues = [[]]
